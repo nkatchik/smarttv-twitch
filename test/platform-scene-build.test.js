@@ -29,6 +29,11 @@ test('all platform builds include the channel page scene before app startup', ()
       const html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
       assert.ok(fs.existsSync(scene), name + ': missing channel page scene');
       assert.ok(html.includes('core/scenes/channel-page-scene.js'), name + ': scene script not loaded');
+      assert.equal(
+        html.split('core/scenes/channel-page-scene.js').length - 1,
+        1,
+        name + ': scene script should only be loaded once'
+      );
       assert.ok(
         html.indexOf('core/scenes/channel-page-scene.js') < html.indexOf('core/app.js'),
         name + ': scene must load before app.js'
